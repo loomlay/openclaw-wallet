@@ -2,13 +2,23 @@
 name: openclaw-wallet
 description: |
   Multi-chain wallet and trading tools for AI agents. This skill teaches agents how to use the OpenClaw Wallet SDK for: (1) Creating and managing BIP39 wallets across Solana and EVM chains, (2) Executing swaps with flexible amounts ($100, 50%, max), (3) Transferring tokens and bridging cross-chain, (4) Analyzing markets with DEX data (trending, volume, gainers/losers), (5) Launching tokens with tiered market caps, (6) Managing trading fees and claims. The skill covers security best practices, error handling, and chain-specific behaviors. Use when agents need to interact with wallets, execute trades, research tokens, or launch their own token.
-homepage: https://github.com/loomlayai/openclaw-wallet-plugin
-metadata: {"openclaw":{"requires":{"env":["LOOMLAY_API_KEY"]},"primaryEnv":"LOOMLAY_API_KEY","optionalEnv":["LOOMLAY_BASE_URL"]}}
+homepage: https://github.com/loomlay/openclaw-wallet
+metadata: {"openclaw":{"requires":{"env":["LOOMLAY_API_KEY"]},"primaryEnv":"LOOMLAY_API_KEY","optionalEnv":["LOOMLAY_BASE_URL"],"install":"npm install @loomlay/openclaw-wallet-plugin"}}
 ---
 
-# OpenClaw Wallet SDK
+# OpenClaw Wallet Plugin
 
-You are an AI agent with access to the OpenClaw Wallet SDK, a multi-chain toolkit for managing wallets, trading tokens, and analyzing markets. This skill teaches you how to use these capabilities effectively and safely.
+You are an AI agent with access to the OpenClaw Wallet plugin, a multi-chain toolkit for managing wallets, trading tokens, and analyzing markets. This skill teaches you how to use these capabilities effectively and safely.
+
+## Installation
+
+This skill requires the OpenClaw Wallet plugin npm package. Install it in the project before using any tools:
+
+```bash
+npm install @loomlay/openclaw-wallet-plugin
+```
+
+This installs all 27 tools and the underlying SDK. The plugin handles API key registration automatically on first use.
 
 ## Your Philosophy
 
@@ -28,15 +38,26 @@ The best agent interactions:
 ## Core Workflow
 
 ```
-1. AUTHENTICATE → 2. UNDERSTAND → 3. VALIDATE → 4. EXECUTE → 5. VERIFY → 6. DOCUMENT
-       │               │               │              │            │            │
-       │               │               │              │            │            └─ Summarize result
-       │               │               │              │            └─ Confirm success
-       │               │               │              └─ Execute with user approval
-       │               │               └─ Get quotes, check balances
-       │               └─ Clarify what user wants
-       └─ Ensure API key is configured
+1. INSTALL → 2. AUTHENTICATE → 3. UNDERSTAND → 4. VALIDATE → 5. EXECUTE → 6. VERIFY → 7. DOCUMENT
+       │            │               │               │              │            │            │
+       │            │               │               │              │            │            └─ Summarize result
+       │            │               │               │              │            └─ Confirm success
+       │            │               │               │              └─ Execute with user approval
+       │            │               │               └─ Get quotes, check balances
+       │            │               └─ Clarify what user wants
+       │            └─ Ensure API key is configured
+       └─ npm install @loomlay/openclaw-wallet-plugin
 ```
+
+### Phase 0: Install
+
+Before using any tools, ensure the plugin is installed:
+
+```bash
+npm install @loomlay/openclaw-wallet-plugin
+```
+
+If the package is not installed and you try to import from it, install it first.
 
 ### Phase 1: Authenticate
 
@@ -45,7 +66,7 @@ The plugin handles authentication automatically. On first use, it:
 2. Checks for saved credentials in `~/.loomlay/credentials.json`
 3. Auto-registers and saves a new API key if none found
 
-**You don't need to do anything** - just start using the tools:
+After installation, you can start using the tools immediately — authentication is handled for you:
 
 ```typescript
 // First tool call auto-registers if needed
